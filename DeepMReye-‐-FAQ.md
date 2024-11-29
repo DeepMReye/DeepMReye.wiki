@@ -9,32 +9,27 @@
 ### Do I need training data for every participant? 
 * No. DeepMReye generalizes across participants. You can train it on some, and decode from others, including existing datasets.
 
-### Do I need camera-based eye tracking data for model training or fine-tuning?
+### Do I need any camera-based eye tracking data?
 * No. You could scan an eye-tracking calibration script and train the model on the stimulus coordinates. If you do, make sure you sample a wide range of coordinates, covering a larger area than your stimulus.
 
-### How much data is required for model training or fine-tuning?
-* The more data the better. However, we found that 8-10 participants with around 10 minutes worth of training data each can be enough for decoding free viewing with high accuracy with a model trained from scratch. Importantly, when training or fine-tuning the model, you will learn how well it performs in your data (e.g., based on its training performance scores), meaning that you can still add more data to the model training if a higher accuracy is required.
+### How much data is required for model training?
+* The more data the better. However, we found that 8-10 participants with around 10 minutes worth of training data each can be enough for decoding free viewing with high accuracy with a model trained from scratch. Importantly, when training the model, you will learn how well it performs in your data (e.g., based on its training performance scores), meaning that you can still add more data to the model training if a higher accuracy is required.
 
 ### Should I train from scratch or fine-tune a pretrained model? 
 * If you have enough training data (see previous question), training from scratch is definitely possible. However, fine-tuning a pretrained model (e.g., using [these weights](https://osf.io/23t5v)) can reduce the amount of training data required significantly and therefore outperforms training from scratch in many cases. Ultimately, which option is right for you is an empirical question-you could simply try both (starting with fine tuning).
 
-### When acquiring model-training data, should I prioritize the number or participants or the amount of data per participant? 
+### When acquiring training data, should I prioritize the number or participants or the amount of data per participant? 
 * Increasing the number of participants has a larger effect on model performance than increasing the amount of data per participant, so prioritize the former.
 
-### How do I train the model? 
-* This [Jupyter notebook](https://github.com/DeepMReye/DeepMReye/blob/main/notebooks/deepmreye_example_usage.ipynb) explains how to train the model from scratch. 
-
-### How do I use the pretrained model? 
+### How do I train or fine-tune the model? 
+* This [Jupyter notebook](https://github.com/DeepMReye/DeepMReye/blob/main/notebooks/deepmreye_example_usage.ipynb) explains how to train the model from scratch.
 * This [Jupyter notebook](https://github.com/DeepMReye/DeepMReye/blob/main/notebooks/deepmreye_example_usage_pretrained_weights.ipynb) explains how to use the pretrained model on existing data.
 
-### What are the minimal preprocessing steps?
-* The minimal MRI preprocessing step is realignment (or motion correction). All other steps are optional and may not affect model performance drastically.
+### What are the minimal fMRI preprocessing steps?
+* The minimal MRI preprocessing step is realignment (or motion correction). All other steps are optional.
 
 ### Do I need to delineate the eyes in my data when using DeepMReye? 
 * No. DeepMReye detects the eyes automatically using a 3-step eyeball coregistration procedure described in detail in the [paper](https://www.nature.com/articles/s41593-021-00947-w). However, the pipeline produces quality control figures for each data file you supply. Make sure you check those files carefully to ensure the coregistration worked. 
-
-### Does the sub-TR model use temporal interpolation or reslicing?
-* No, DeepMReye decodes 10 gaze coordinates per functional volume by default. The only difference between the default model and the sub-TR model is that, in the former case, the median across the 10 coordinates is computed. 
 
 ### Does DeepMReye require a specific imaging sequence? 
 * No. In the paper, we tested 15 different scan protocols with variable voxel size, repetition time etc. It worked in all cases as long as the training and testing data were acquired with the same sequence. However, the phase encoding direction can have a large effect (see next question).
@@ -50,6 +45,9 @@
 
 ### What if the eyeballs are cut off on my fMRI images? 
 The eyes need to be on the fMRI images. If they are missing, DeepMReye will not work. While partial cut-off can be ok, make sure the eyeball coregistration worked (e.g., by inspecting the produced quality control figures) and that the model performance meets your expectations during model training or fine-tuning. 
+
+### Does the sub-TR model use temporal interpolation or reslicing?
+* No, DeepMReye decodes 10 gaze coordinates per functional volume by default. The only difference between the default model and the sub-TR model is that, in the former case, the median across the 10 coordinates is computed. 
 
 ### Is the decoding output in degrees visual angle?
 * When you train a model from scratch, you can train it on whatever coordinate system you like. When using one of our pretrained models, including fine-tuning, visual degrees are assumed.
