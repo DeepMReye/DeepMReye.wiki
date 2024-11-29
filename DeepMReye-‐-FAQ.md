@@ -1,5 +1,8 @@
 # Frequently Asked Questions (FAQ) about DeepMReye
 
+### What is DeepMReye and what does it do? 
+* DeepMReye is a deep learning framework for camera-less eye tracking in functional magnetic resonance imaging (fMRI). Rather than using an MR-compatible camera, DeepMReye reconstructs viewing behavior directly from the MR-signal of the eyeballs. It works even in existing data and when the eyes are closed, enabling even the smallest MRI facilities and hospitals to use eye tracking for a wide range of research and clinical applications.
+
 ### Does DeepMReye need to be trained?
 * The short answer is yes. If you want highest accuracy, you will need to train DeepMReye on data acquired using your fMRI scan sequence. Having said this, we provide a range of [pre-trained models](https://osf.io/mrhk9/), which have been shown to be surprisingly accurate in many novel datasets. However, if you use them, make sure to validate their output somehow (e.g., by testing whether certain known gaze positions are recovered). The accuracy of the pretrained models depends on the similarity between your fMRI scan sequence and the ones used for model training, as well as on the viewing behavior you test. Consider fine-tuning a pretrained model instead of training from scratch!
 
@@ -27,6 +30,9 @@
 ### What are the minimal preprocessing steps?
 * The minimal MRI preprocessing step is realignment (or motion correction). All other steps are optional and may not affect model performance drastically.
 
+### Do I need to delineate the eyes in my data when using DeepMReye? 
+* No. DeepMReye detects the eyes automatically using a 3-step eyeball coregistration procedure described in detail in the [paper](https://www.nature.com/articles/s41593-021-00947-w). However, the pipeline produces quality control figures for each data file you supply. Make sure you check those files carefully to ensure the coregistration worked. 
+
 ### Does the sub-TR model use temporal interpolation or reslicing?
 * No, DeepMReye decodes 10 gaze coordinates per functional volume by default. The only difference between the default model and the sub-TR model is that, in the former case, the median across the 10 coordinates is computed. 
 
@@ -41,6 +47,9 @@
 
 ### Does DeepMReye work for 7T and 3T fMRI? 
 * Yes, DeepMReye works well both on 3T and 7T. Please let us know if you used it successfully on any other field strength.
+
+### What if the eyeballs are cut off on my fMRI images? 
+The eyes need to be on the fMRI images. If they are missing, DeepMReye will not work. While partial cut-off can be ok, make sure the eyeball coregistration worked (e.g., by inspecting the produced quality control figures) and that the model performance meets your expectations during model training or fine-tuning. 
 
 ### Is the decoding output in degrees visual angle?
 * When you train a model from scratch, you can train it on whatever coordinate system you like. When using one of our pretrained models, including fine-tuning, visual degrees are assumed.
