@@ -1,6 +1,4 @@
-# Welcome to the Frequently Asked Questions (FAQ) page for DeepMReye! 
-
-Since our original FAQ page has been lost, we are currently building a new one here. If you have questions, please send them to us and we will add them here for others.
+# Frequently Asked Questions (FAQ) about DeepMReye
 
 ### Does DeepMReye need to be trained?
 * The short answer is yes. If you want highest accuracy, you will need to train DeepMReye on data acquired using your fMRI scan sequence. Having said this, we provide a range of [pre-trained models](https://osf.io/mrhk9/), which have been shown to be surprisingly accurate in many novel datasets. However, if you use them, make sure to validate their output somehow (e.g., by testing whether certain known gaze positions are recovered). The accuracy of the pretrained models depends on the similarity between your fMRI scan sequence and the ones used for model training, as well as on the viewing behavior you test. Consider fine-tuning a pretrained model instead of training from scratch!
