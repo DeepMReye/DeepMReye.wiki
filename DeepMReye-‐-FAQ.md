@@ -46,6 +46,12 @@
 ### What if the eyeballs are cut off on my fMRI images? 
 The eyes need to be on the fMRI images. If they are missing, DeepMReye will not work. While partial cut-off can be ok, make sure the eyeball coregistration worked (e.g., by inspecting the produced quality control figures) and that the model performance meets your expectations during model training or fine-tuning. 
 
+### Do I need to account for a dynamic lag? 
+* No. DeepMReye reconstructs gaze behavior directly from instantaneous structural changes of the eyes and optic nerves. You do not need to account for any hemodynamic lag. However, if you want to link the decoded gaze measures to brain activity, you will need to account for it somehow after the decoding (e.g., through HRF-convolution of your gaze regressors).
+
+### Can DeepMReye be used to decode from brain voxels instead of eye voxels? 
+Absolutely. In the [paper](https://www.nature.com/articles/s41593-021-00947-w), we used the same pipeline to decode gaze position from V1 (Paper Figure 2E). However, when decoding from brain voxels, you will need to shift the eye-tracking data relative to the fMRI data to accommodate for the hemodynamic lag.
+
 ### Does the sub-TR model use temporal interpolation or reslicing?
 * No, DeepMReye decodes 10 gaze coordinates per functional volume by default. The only difference between the default model and the sub-TR model is that, in the former case, the median across the 10 coordinates is computed. 
 
