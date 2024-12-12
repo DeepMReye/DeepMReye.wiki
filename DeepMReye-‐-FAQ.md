@@ -52,8 +52,14 @@ The eyes need to be on the fMRI images. If they are missing, DeepMReye will not 
 ### Can DeepMReye be used to decode from brain voxels instead of eye voxels? 
 Absolutely. In the [paper](https://www.nature.com/articles/s41593-021-00947-w), we used the same pipeline to decode gaze position from V1 (Paper Figure 2E). However, when decoding from brain voxels, you will need to shift the eye-tracking data relative to the fMRI data to accommodate for the hemodynamic lag.
 
+### The temporal resolution of DeepMReye is lower than the one of a camera. Isn't that a problem? 
+Not necessarily, and it completely depends on your question. By default, DeepMReye decodes 10 gaze coordinates per functional volume. For a repetition time of 1 s, this corresponds to 10 Hz eye tracking. While this may sound low compared to cameras, remember that humans perform around 5 fixations per second during free viewing, meaning that most of the variance in your gaze data will be explainable with a 5 Hz eye tracker. For many questions, especially those seeking to relate the decoded gaze data to brain activity measured with fMRI, lower resolution eye tracking is more than enough. If you are pursuing question that require higher resolution eye tracking (e.g., studying saccade curvature), we recommend using a camera eye tracker. Please read the response to the next question as well. 
+
+### For a follow-up analyses, should I use the 10 decoded gaze coordinates or average them to obtain 1 gaze coordinate per functional volume? 
+It depends on your research question, but know that the order of the 10 decoded "sub-TR" gaze coordinates can be off. This makes sense considering that the model decodes 10 gaze positions from a single image, and that on this image, left-to-right eye movements may look similar as right-to-left eye movements etc. Therefore, if you are using the sub-TR gaze positions, please validate its performance well in your training data, and think carefully about how you could address your question despite this limitation. Having said this, even a single gaze position per functional volume (e.g., the median of the 10 decoded coordinates) explains a surprising amount of variance in camera eye tracking data, typically 80-90% during free viewing of images and movies, which may be enough for many gaze-informed analyses of hemodynamic signals in the brain.
+
 ### Does the sub-TR model use temporal interpolation or reslicing?
-* No, DeepMReye decodes 10 gaze coordinates per functional volume by default. The only difference between the default model and the sub-TR model is that, in the former case, the median across the 10 coordinates is computed. 
+* No, DeepMReye decodes 10 gaze coordinates per functional volume by default. The only difference between the default model and the sub-TR model is that, in the former case, the median across the 10 coordinates is computed.
 
 ### Is the decoding output in degrees visual angle?
 * When you train a model from scratch, you can train it on whatever coordinate system you like. When using one of our pretrained models, including fine-tuning, visual degrees are assumed.
