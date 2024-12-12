@@ -31,7 +31,7 @@
 ### Do I need to delineate the eyes in my data when using DeepMReye? 
 * No. DeepMReye detects the eyes automatically using a 3-step eyeball coregistration procedure described in detail in the [paper](https://www.nature.com/articles/s41593-021-00947-w). However, the pipeline produces quality control figures for each data file you supply. Make sure you check those files carefully to ensure the coregistration worked. 
 
-### Does DeepMReye require a specific imaging sequence? 
+### Does DeepMReye require a specific fMRI sequence? 
 * No. In the paper, we tested 15 different scan protocols with variable voxel size, repetition time etc. It worked in all cases as long as the training and testing data were acquired with the same sequence. However, the phase encoding direction can have a large effect (see next question).
 
 ### Does the phase-encoding direction matter for DeepMReye? 
