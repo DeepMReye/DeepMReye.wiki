@@ -40,7 +40,7 @@
 
 ### How does the eye-tracking data need to be preprocessed?
 * Thoroughly clean the eye-tracking data to remove tracking artefacts and noise. You want to train the model on the cleanest data possible. When in doubt, rather exclude a datapoint than keeping it in for model training or fine-tuning. Typically, we removed blinks and tracking artefacts, and then smoothed the data with a 100ms kernel, but ultimately it is your decision what you consider "clean enough" data for your analysis. 
-* After such denoising steps, you then downsample the cleaned data such that you obtain 10 gaze coordinates per functional volume. For a TR of 1s, this corresponds to 10 Hz.
+* After cleaning your eye tracking data, you then downsample it such that you obtain 10 gaze coordinates per functional volume. For a TR of 1 s, this corresponds to 10 Hz.
 
 ### The temporal resolution of DeepMReye is lower than the one of a camera. Isn't that a problem? 
 * Not necessarily, and it completely depends on your question. By default, DeepMReye decodes 10 gaze coordinates per functional volume. For a repetition time of 1 s, this corresponds to 10 Hz eye tracking. While this may sound low compared to cameras, remember that humans perform around 5 fixations per second during free viewing, meaning that most of the variance in your gaze data will be explainable with a 5 Hz eye tracker. For many questions, especially those seeking to relate the decoded gaze data to brain activity measured with fMRI, lower resolution eye tracking is more than enough. 
