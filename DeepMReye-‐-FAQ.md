@@ -36,7 +36,7 @@
 * No. In the paper, we tested 15 different scan protocols with variable voxel size, repetition time etc. It worked in all cases as long as the training and testing data were acquired with the same sequence. However, the phase encoding direction can have a large effect (see next question).
 
 ### Does the phase-encoding direction matter for DeepMReye? 
-* Yes, the phase-encoding direction can have an influence, since the eyes are either stretched out (A>>P) or squished together (P>>A), the latter of which can be a problem. It is good if the eyes are warped outwards, check your images!
+* Yes, the phase-encoding direction can have an influence, since the eyes are either stretched out (P>>A) or squished together (A>>P), the latter of which can be a problem. It is good if the eyes are warped outwards, check your images!
 
 ### How does the eye-tracking data need to be preprocessed?
 * Thoroughly clean the eye-tracking data to remove tracking artefacts and noise. You want to train the model on the cleanest data possible. When in doubt, rather exclude a datapoint than keeping it in for model training or fine-tuning. Typically, we removed blinks and tracking artefacts, and then smoothed the data with a 100ms kernel, but ultimately it is your decision what you consider "clean enough" data for your analysis. 
