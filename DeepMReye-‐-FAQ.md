@@ -4,11 +4,12 @@
 * DeepMReye is a deep learning framework for camera-less eye tracking in functional magnetic resonance imaging (fMRI). Rather than using an MR-compatible camera, DeepMReye reconstructs viewing behavior directly from the MR-signal of the eyeballs. It works even in existing data and when the eyes are closed, enabling even the smallest MRI facilities and hospitals to use eye tracking for a wide range of research and clinical applications.
 
 ### Does DeepMReye need to be trained?
-* The short answer is yes. If you want highest accuracy, you will need to train DeepMReye on data acquired using your fMRI scan sequence. Having said this, we provide a range of [pre-trained models](https://osf.io/mrhk9/), which have been shown to be surprisingly accurate in many novel datasets. However, if you use them, make sure to validate their output somehow (e.g., by testing whether certain known gaze positions are recovered). 
-* The accuracy of the pretrained models depends on the similarity between your fMRI scan sequence and the ones used for model training, as well as on the viewing behavior you test. Consider fine-tuning a pretrained model instead of training from scratch!
+* The short answer is yes. If you want highest accuracy, you will need to train DeepMReye on data acquired using your fMRI scan sequence. That said, we provide a range of [pre-trained models](https://osf.io/mrhk9/) that can easily be fine-tuned on your data. Also see next question. 
 
 ### Can I use the pretrained model out of the box?
-* The pretrained models provide a strong starting point for fine-tuning DeepMReye on new datasets. However, we do not recommend using them out of the box without validation. If you choose to use a pretrained model directly, please validate its output in your own data—for example by comparing predictions against camera-based eye tracking (in a subset of participants), known stimulus coordinates, or another appropriate ground truth. The optimal validation strategy depends on your experimental design and data quality.
+* The pretrained models provide a strong starting point for fine-tuning DeepMReye on new datasets. However, we do not recommend using them out of the box without validation. 
+* If you choose to use a pretrained model directly, please validate its output in your own data—for example by comparing predictions against camera-based eye tracking (in a subset of participants), known stimulus coordinates, or another appropriate ground truth. The optimal validation strategy depends on your experimental design and data quality. 
+* Without fine tuning, the accuracy of the pretrained models will largely depend on the similarity between your fMRI scan sequence and the ones used for model training, as well as on the viewing behavior you test.
 
 ### Do I need training data for every participant? 
 * No. DeepMReye generalizes across participants. You can train it on some, and decode from others, including existing datasets.
