@@ -7,6 +7,9 @@
 * The short answer is yes. If you want highest accuracy, you will need to train DeepMReye on data acquired using your fMRI scan sequence. Having said this, we provide a range of [pre-trained models](https://osf.io/mrhk9/), which have been shown to be surprisingly accurate in many novel datasets. However, if you use them, make sure to validate their output somehow (e.g., by testing whether certain known gaze positions are recovered). 
 * The accuracy of the pretrained models depends on the similarity between your fMRI scan sequence and the ones used for model training, as well as on the viewing behavior you test. Consider fine-tuning a pretrained model instead of training from scratch!
 
+### Can I use the pretrained model out of the box?
+The pretrained models provide a strong starting point for fine-tuning DeepMReye on new datasets. However, we do not recommend using them out of the box without validation. If you choose to use a pretrained model directly, please validate its output in your own data—for example by comparing predictions against camera-based eye tracking (in a subset of participants), known stimulus coordinates, or another appropriate ground truth. The optimal validation strategy depends on your experimental design and data quality.
+
 ### Do I need training data for every participant? 
 * No. DeepMReye generalizes across participants. You can train it on some, and decode from others, including existing datasets.
 
