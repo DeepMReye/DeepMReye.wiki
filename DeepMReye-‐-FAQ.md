@@ -22,6 +22,7 @@
 
 ### Should I train from scratch or fine-tune a pretrained model? 
 * If you have enough training data (see previous question), training from scratch is definitely possible. However, fine-tuning a pretrained model (e.g., using [these weights](https://osf.io/23t5v)) can reduce the amount of training data required significantly and therefore outperforms training from scratch in many cases. Ultimately, which option is right for you is an empirical question-you could simply try both (starting with fine tuning).
+* When fine tuning your model, make sure to try out a range of settings (e.g., vary the number of epochs and steps-per-epoch). The optimal fine tuning strategy depends on your data and the type of viewing behavior it involves.
 
 ### When acquiring training data, should I prioritize the number or participants or the amount of data per participant? 
 * Increasing the number of participants has a larger effect on model performance than increasing the amount of data per participant, so prioritize the former.
